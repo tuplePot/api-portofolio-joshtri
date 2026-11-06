@@ -30,6 +30,8 @@ export const env = {
   appwriteEndpoint: process.env.APPWRITE_ENDPOINT ?? '',
   appwriteProjectId: process.env.APPWRITE_PROJECT_ID ?? '',
   appwriteApiKey: process.env.APPWRITE_API_KEY ?? '',
+  // Bucket the keepalive lists files from (a real request counts as activity).
+  appwriteBucketId: process.env.APPWRITE_BUCKET_ID ?? process.env.PUBLIC_APPWRITE_BUCKET_ID ?? '',
   // Secret to verify Vercel cron requests.
   cronSecret: process.env.CRON_SECRET ?? '',
 } as const
