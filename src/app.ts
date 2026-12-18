@@ -3,7 +3,6 @@ import { helmet } from 'elysia-helmet'
 import { connectDB, mongoosePlugin } from './database'
 import { isProd } from './config'
 import { apiKeyPlugin, corsPlugin, loggerPlugin, openapiGuardPlugin, openapiPlugin, log } from './plugins'
-import { authModule } from './modules/auth'
 import { skillModule } from './modules/skill'
 import { projectModule } from './modules/project'
 import { workExperienceModule } from './modules/work-experience'
@@ -12,6 +11,7 @@ import { lookupModule } from './modules/lookup'
 import { deployModule } from './modules/deploy'
 import { aiModule } from './modules/ai'
 import { keepaliveModule } from './modules/keepalive'
+import { storageModule } from './modules/storage'
 
 const app = new Elysia()
   .use(
@@ -71,7 +71,6 @@ const app = new Elysia()
   .use(openapiPlugin)
   .group('/api', (app) =>
     app
-      .use(authModule)
       .use(lookupModule)
       .use(skillModule)
       .use(projectModule)
@@ -80,6 +79,7 @@ const app = new Elysia()
       .use(deployModule)
       .use(aiModule)
       .use(keepaliveModule)
+      .use(storageModule)
   )
 
 export default app

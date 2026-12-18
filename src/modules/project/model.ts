@@ -14,9 +14,9 @@ export const projectCreate = t.Object({
   description: t.Optional(i18nText),
   skillIds: t.Optional(t.Array(objectId)),
   relatedProjectIds: t.Optional(t.Array(objectId)),
-  thumbnailId: t.Optional(t.String({ maxLength: 255 })),
+  thumbnailId: t.Optional(t.String({ maxLength: 1000 })), // public image URL (Neon Object Storage)
   link: t.Optional(t.String({ maxLength: 500 })),
-  screenshots: t.Optional(t.Array(t.String({ maxLength: 255 }))),
+  screenshots: t.Optional(t.Array(t.String({ maxLength: 1000 }))), // public image URLs
   projectYear: t.Optional(t.Number({ minimum: 1990, maximum: 2100 })),
   type: t.Optional(t.Union([
     t.Literal('FRONTEND'),

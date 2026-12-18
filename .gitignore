@@ -52,3 +52,7 @@ I18N_IMPLEMENTATION.md
 AI_ASSISTANT.md
 .claude
 .qwen
+.neon
+
+.migration
+scripts
